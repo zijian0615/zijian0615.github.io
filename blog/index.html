@@ -6,61 +6,42 @@
   <title>No Code Found · Zijian Zhang</title>
   <meta name="description" content="Notes by Zijian Zhang.">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <main>
     <header class="header">
-      <div class="title-row">
-        <h1>No Code Found</h1>
-        <a class="back-link" href="../">&larr; home</a>
-      </div>
-      <p class="subtitle">A place to put down things that aren’t about code.</p>
+      <a class="back-link" href="../">&larr; Zijian Zhang</a>
+      <h1>No Code Found</h1>
+      <p class="subtitle">I haven’t read or written much since high school. But I’d have a place to put down things that aren’t about code, and maybe get myself to pick up a book more often.</p>
     </header>
 
-    <section class="controls" aria-label="Filter posts">
-      <div class="filter-group" role="group" aria-label="Filter by topic">
-        <span class="label">Topic</span>
-        <button class="chip" type="button" data-axis="topic" data-value="all" aria-pressed="true">all</button>
-        <button class="chip" type="button" data-axis="topic" data-value="research" aria-pressed="false">research</button>
-        <button class="chip" type="button" data-axis="topic" data-value="life" aria-pressed="false">life</button>
-      </div>
-      <div class="filter-group" role="group" aria-label="Filter by type">
-        <span class="label">Type</span>
-        <button class="chip" type="button" data-axis="type" data-value="all" aria-pressed="true">all</button>
-        <button class="chip" type="button" data-axis="type" data-value="thoughts" aria-pressed="false">thoughts</button>
-        <button class="chip" type="button" data-axis="type" data-value="knowledge" aria-pressed="false">knowledge</button>
-      </div>
-    </section>
-
-    <!-- To add a post: put its page in posts/, then copy an <article> below.
-         Newest first, one <section class="year"> per year. -->
-    <section class="year">
-      <h2>2025</h2>
-      <article class="entry" data-topic="life" data-type="thoughts">
-        <div class="entry-date"><time datetime="2025-12-31">Dec 31</time><span>3 min</span></div>
-        <div class="entry-main">
-          <h3><a href="posts/2025-12-31-sakae-in-action.html">2025: Sakae in Action</a></h3>
-          <p>2025年家庭成员 + 1，年初领养了Lilly，虽然住的房子不大，但是还是给它腾出了空间。</p>
-          <span class="tag topic">life</span> <span class="tag">thoughts</span>
-        </div>
-      </article>
-    </section>
-    <p id="empty" role="status" hidden>No posts in this filter yet.</p>
+    <!-- One <article> per post, newest first. The cover is optional:
+         a row of photos, each shown as a narrow slice. -->
+    <article class="entry">
+      <a href="posts/2025-12-31-sakae-in-action.html">
+        <span class="cover" role="img" aria-label="Lake Michigan through 2025, in twelve slices">
+          <img src="cover/2025/fountainview8.jpg" alt="">
+          <img src="cover/2025/whitefishbay.jpg" alt="">
+          <img src="cover/2025/fountainview6.jpg" alt="">
+          <img src="cover/2025/fountainview3.jpg" alt="">
+          <img src="cover/2025/fountainview2.jpg" alt="">
+          <img src="cover/2025/whitefishbay3.jpg" alt="">
+          <img src="cover/2025/fountainview7.jpg" alt="">
+          <img src="cover/2025/fountainview4.jpg" alt="">
+          <img src="cover/2025/whitefishbay4.jpg" alt="">
+          <img src="cover/2025/fountainview5.jpg" alt="">
+          <img src="cover/2025/whitefishbay5.jpg" alt="">
+          <img src="cover/2025/whitefishbay2.jpg" alt="">
+        </span>
+        <span class="line">
+          <span class="year">2025</span>
+          <span class="title">Sakae in Action</span>
+        </span>
+      </a>
+    </article>
 
     <footer>&copy; Zijian Zhang</footer>
   </main>
-  <script>
-    const picked = { topic: 'all', type: 'all' };
-    document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
-      const axis = chip.dataset.axis;
-      picked[axis] = chip.dataset.value;
-      document.querySelectorAll(`.chip[data-axis="${axis}"]`).forEach(c => c.setAttribute('aria-pressed', c === chip));
-      const fits = (entry, a) => picked[a] === 'all' || entry.dataset[a] === picked[a];
-      document.querySelectorAll('.entry').forEach(e => { e.hidden = !(fits(e, 'topic') && fits(e, 'type')); });
-      document.querySelectorAll('.year').forEach(y => { y.hidden = !y.querySelector('.entry:not([hidden])'); });
-      document.getElementById('empty').hidden = !!document.querySelector('.entry:not([hidden])');
-    }));
-  </script>
 </body>
 </html>
