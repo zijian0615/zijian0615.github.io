@@ -336,8 +336,8 @@ strong {
     .clip .trigger i:first-child { transform: scale(0.8); opacity: 1; }
 }
 
-.privacy {
-    margin: 24px 0 40px;
+#profile .privacy {
+    margin: 8px 0 14px;
     font-size: 0.85rem;
     color: var(--muted);
 }
