@@ -6,7 +6,7 @@
   <title>Blog · Zijian Zhang</title>
   <meta name="description" content="Notes by Zijian Zhang.">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <main>
@@ -45,7 +45,7 @@
     </article>
     </section>
 
-    <section class="series">
+    <section class="series" id="ripple">
       <h2>Ripple Effect</h2>
       <p class="about">Small thoughts, dropped in as they come.</p>
       <!-- Still water; the script below drops one ripple per note. -->
@@ -78,8 +78,8 @@
     }
 
     // ripple-effect.txt: "## YYYY-MM-DD" starts a note, blank lines split
-    // paragraphs, and web addresses become links. Lines above the first
-    // date are ignored.
+    // paragraphs, and web addresses or [text](address) become links. Lines
+    // above the first date are ignored.
     fetch('ripple-effect.txt', { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(text => {
@@ -94,11 +94,12 @@
           note.append(time);
           block.slice(written.length).trim().split(/\n\s*\n/).forEach(para => {
             const p = document.createElement('p');
-            para.split(/(https?:\/\/[^\s，。；、）)]+)/).forEach((part, i) => {
+            para.split(/(\[[^\]]+\]\([^\s)]+\)|https?:\/\/[^\s，。；、）)]+)/).forEach((part, i) => {
               if (i % 2) {
+                const named = part.match(/^\[(.+)\]\((.+)\)$/);
                 const a = document.createElement('a');
-                a.href = part;
-                a.textContent = part.replace(/^https?:\/\//, '');
+                a.href = named ? named[2] : part;
+                a.textContent = named ? named[1] : part.replace(/^https?:\/\//, '');
                 p.append(a);
               } else p.append(part);
             });

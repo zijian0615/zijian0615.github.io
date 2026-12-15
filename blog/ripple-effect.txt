@@ -4,4 +4,8 @@ at the top of the list, then write. Newest first. This file is public.
 
 > ## 2026-12-14
 > Your note here. Leave a blank line to start a new paragraph.
+> Links: paste an address, or write [text](address).
 
+## 2026-12-14
+[How Do Robot Policies Generate Actions?](posts/2026-12-14-robot-policies.html)
+Regression, Gaussian, CVAE, diffusion, flow matching: how I sort out the ways a policy turns an observation into an action.
