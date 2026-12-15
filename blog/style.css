@@ -90,7 +90,7 @@ footer {
 .line .year { color: var(--muted); }
 .entry a:hover .title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
-/* Two series: Lake Effect (yearly) and Side Effect (quick notes) */
+/* Two series: Lake Effect (yearly) and Ripple Effect (quick notes) */
 .series + .series { margin-top: 72px; }
 
 .series h2 {
@@ -103,6 +103,28 @@ footer {
 }
 
 .about { margin: 2px 0 20px; color: var(--muted); }
+
+.water {
+    display: block;
+    width: 100%;
+    height: 150px;
+    margin-bottom: 8px;
+}
+
+.water ellipse {
+    fill: none;
+    stroke: #FFFDF6;
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spread 8s linear infinite;
+}
+
+@keyframes spread {
+    from { transform: scale(0.03); opacity: 0.95; }
+    to   { transform: scale(1); opacity: 0; }
+}
 
 .note {
     padding: 18px 0;
@@ -123,7 +145,9 @@ footer {
     overflow-wrap: anywhere;
 }
 
-.empty { margin: 0; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); }
+.note:first-child { border-top: 0; }
+
+.empty { margin: 0; padding-top: 10px; color: var(--muted); }
 
 footer { margin-top: 80px; }
 
@@ -152,9 +176,11 @@ footer { margin-top: 80px; }
 @media (max-width: 560px) {
     main { padding-top: 36px; }
     .cover { height: 190px; }
+    .water { height: auto; }
     .gallery { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .cover img { transition: none; }
+    .water ellipse { animation: none; transform: scale(var(--rest)); opacity: 0.6; }
 }

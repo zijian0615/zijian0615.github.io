@@ -1,4 +1,4 @@
-Side Effect: quick notes shown on the blog page.
+Ripple Effect: quick notes shown on the blog page.
 To add one, put a date line like the example below (without the leading >)
 at the top of the list, then write. Newest first. This file is public.
 
