@@ -5,7 +5,7 @@
     --grey: #45433C;          /* body text */
     --muted: #6B675C;         /* labels, dates */
     --rule: #D9D4C6;          /* hairlines */
-    --accent: #2B4C7E;        /* links, blue-black ink */
+    --accent: #1F1E1A;        /* links: ink, marked by an underline */
     --serif: 'Newsreader', 'Songti SC', 'Noto Serif SC', Georgia, serif;
     --sans: 'IBM Plex Sans', 'PingFang SC', 'Noto Sans SC', sans-serif;
     --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
@@ -189,4 +189,21 @@ strong {
 /* White figure backgrounds take on the paper color */
 .research-thumb img {
     mix-blend-mode: multiply;
+}
+
+/* Links share the ink color, so an underline marks them */
+#profile-intro a,
+#updates li a,
+#research p > a:not([style]) {
+    text-decoration: underline;
+    text-decoration-color: #A8A292;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+#profile-intro a:hover,
+#updates li a:hover,
+#research a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--ink);
 }
