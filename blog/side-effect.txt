@@ -1,0 +1,7 @@
+Side Effect: quick notes shown on the blog page.
+To add one, put a date line like the example below (without the leading >)
+at the top of the list, then write. Newest first. This file is public.
+
+> ## 2026-12-14
+> Your note here. Leave a blank line to start a new paragraph.
+

@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lake Effect · Zijian Zhang</title>
+  <title>Blog · Zijian Zhang</title>
   <meta name="description" content="Notes by Zijian Zhang.">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <main>
     <header class="header">
       <a class="back-link" href="../">&larr; Zijian Zhang</a>
-      <h1>Lake Effect</h1>
-      <p class="subtitle">Notes from Milwaukee, one year at a time.</p>
+      <h1>Blog</h1>
     </header>
+
+    <section class="series">
+      <h2>Lake Effect</h2>
+      <p class="about">Notes from Milwaukee, one year at a time.</p>
 
     <!-- One <article> per post, newest first. The cover is optional:
          a row of photos, each shown as a narrow slice. -->
@@ -40,8 +43,49 @@
         </span>
       </a>
     </article>
+    </section>
+
+    <section class="series">
+      <h2>Side Effect</h2>
+      <p class="about">Quick notes, by-products of other work.</p>
+      <!-- Filled from side-effect.txt; edit that file to add a note. -->
+      <div id="notes"><p class="empty">No notes yet.</p></div>
+    </section>
 
     <footer>&copy; Zijian Zhang</footer>
   </main>
+  <script>
+    // side-effect.txt: "## YYYY-MM-DD" starts a note, blank lines split
+    // paragraphs, and web addresses become links. Lines above the first
+    // date are ignored.
+    fetch('side-effect.txt', { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(text => {
+        const notes = text.replace(/\r/g, '').split(/^## +(?=\d{4}-\d{2}-\d{2})/m).slice(1).map(block => {
+          const date = block.slice(0, 10);
+          const note = document.createElement('article');
+          note.className = 'note';
+          const time = document.createElement('time');
+          time.dateTime = date;
+          time.textContent = new Date(date + 'T00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          note.append(time);
+          block.slice(10).trim().split(/\n\s*\n/).forEach(para => {
+            const p = document.createElement('p');
+            para.split(/(https?:\/\/[^\s，。；、）)]+)/).forEach((part, i) => {
+              if (i % 2) {
+                const a = document.createElement('a');
+                a.href = part;
+                a.textContent = part.replace(/^https?:\/\//, '');
+                p.append(a);
+              } else p.append(part);
+            });
+            note.append(p);
+          });
+          return note;
+        });
+        if (notes.length) document.getElementById('notes').replaceChildren(...notes);
+      })
+      .catch(() => { document.querySelector('#notes .empty').textContent = 'Notes could not be loaded. Try refreshing.'; });
+  </script>
 </body>
 </html>
