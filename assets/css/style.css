@@ -207,3 +207,21 @@ strong {
     text-decoration: underline;
     text-decoration-color: var(--ink);
 }
+
+/* Folded older news */
+#updates summary {
+    width: fit-content;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.85em;
+    color: var(--muted);
+}
+
+#updates summary:hover {
+    color: var(--ink);
+}
+
+#updates details ul {
+    margin: 0;
+    padding: 0;
+}
