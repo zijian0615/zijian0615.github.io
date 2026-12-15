@@ -226,33 +226,51 @@ strong {
     padding: 0;
 }
 
-/* Video thumbnail with a ripple radiating from the trigger */
+/* Benign / attack video pair; a ripple and arrow mark the trigger */
 .clip {
-    position: relative;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     width: 100%;
     height: 100%;
+}
+
+.clip .pair {
+    position: relative;
+    display: block;
     overflow: hidden;
 }
 
 .clip video {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
-.clip .trigger {
+/* Gap between the two rollouts */
+.clip .pair::after {
+    content: "";
     position: absolute;
-    left: 86.7%;
-    top: 20.3%;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 2px);
+    width: 4px;
+    background: var(--paper);
+}
+
+/* Trigger position, as a share of the whole pair */
+.clip .trigger,
+.clip .arrow,
+.clip .tag {
+    position: absolute;
+    left: 94.8%;
+    top: 22.3%;
 }
 
 .clip .trigger i {
     position: absolute;
-    width: 72px;
-    height: 72px;
-    margin: -36px 0 0 -36px;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
     box-sizing: border-box;
     border: 2px solid #D7261E;
     border-radius: 50%;
@@ -269,18 +287,51 @@ strong {
     to   { transform: scale(1); opacity: 0; }
 }
 
-.clip .speed {
+/* Arrow pointing up at the trigger */
+.clip .arrow {
+    width: 2px;
+    height: 18px;
+    margin: 20px 0 0 -1px;
+    background: #D7261E;
+}
+
+.clip .arrow::before {
+    content: "";
     position: absolute;
-    left: 6px;
-    bottom: 5px;
-    padding: 0 5px;
+    left: -4px;
+    top: -2px;
+    border: 5px solid transparent;
+    border-top: 0;
+    border-bottom: 8px solid #D7261E;
+}
+
+.clip .tag {
+    left: auto;
+    right: 2px;
+    margin-top: 38px;
+    padding: 1px 4px;
     font-family: var(--mono);
-    font-size: 0.7em;
-    color: var(--ink);
-    background: rgba(245, 243, 236, 0.85);
+    font-size: 11px;
+    line-height: 1.3;
+    color: #fff;
+    background: #D7261E;
+}
+
+.clip .caption {
+    display: flex;
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.clip .caption span {
+    flex: 1;
+    text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .clip .trigger i { animation: none; }
-    .clip .trigger i:first-child { transform: scale(0.5); opacity: 1; }
+    .clip .trigger i:first-child { transform: scale(0.8); opacity: 1; }
 }
