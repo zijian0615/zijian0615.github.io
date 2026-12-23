@@ -10,7 +10,7 @@
   <title>Blog · Zijian Zhang</title>
   <meta name="description" content="Notes by Zijian Zhang.">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <main>
@@ -19,102 +19,14 @@
       <h1>Blog</h1>
     </header>
 
-    <section class="series" id="ripple">
-      <h2>Ripple Effect</h2>
-      <p class="about">Small thoughts, dropped in as they come.</p>
-      <!-- Still water; the script below drops one ripple per note. -->
-      <svg class="water" viewBox="0 0 752 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="cover/water.jpg" width="752" height="150" preserveAspectRatio="xMidYMid slice"/></svg>
-      <!-- Filled from ripple-effect.txt; edit that file to add a note. -->
-      <div id="notes"><p class="empty">No notes yet.</p></div>
-    </section>
-
-    <section class="series">
-      <h2>Lake Effect</h2>
-      <p class="about">Notes from Milwaukee, one year at a time.</p>
-
-    <!-- One <article> per post, newest first. The cover is optional:
-         a row of photos, each shown as a narrow slice. -->
-    <article class="entry">
-      <a href="posts/2025-12-31-sakae-in-action.html">
-        <span class="cover" role="img" aria-label="Lake Michigan through 2025, in twelve slices">
-          <img src="cover/2025/fountainview8.jpg" alt="">
-          <img src="cover/2025/whitefishbay.jpg" alt="">
-          <img src="cover/2025/fountainview6.jpg" alt="">
-          <img src="cover/2025/fountainview3.jpg" alt="">
-          <img src="cover/2025/fountainview2.jpg" alt="">
-          <img src="cover/2025/whitefishbay3.jpg" alt="">
-          <img src="cover/2025/fountainview7.jpg" alt="">
-          <img src="cover/2025/fountainview4.jpg" alt="">
-          <img src="cover/2025/whitefishbay4.jpg" alt="">
-          <img src="cover/2025/fountainview5.jpg" alt="">
-          <img src="cover/2025/whitefishbay5.jpg" alt="">
-          <img src="cover/2025/whitefishbay2.jpg" alt="">
-        </span>
-        <span class="line">
-          <span class="year">2025</span>
-          <span class="title">Sakae in Action</span>
-        </span>
-      </a>
+    <!-- One <article> per post, newest first. -->
+    <article class="post">
+      <time datetime="2026-12-09">Dec 9, 2026</time>
+      <h2><a href="posts/2026-12-09-robot-policies.html">How Do Robot Policies Generate Actions?</a></h2>
+      <p>Regression, Gaussian, CVAE, diffusion, flow matching: how I sort out the ways a policy turns an observation into an action.</p>
     </article>
-    </section>
 
     <footer>&copy; Zijian Zhang &middot; No analytics, no cookies.</footer>
   </main>
-  <script>
-    // One ripple per note, up to 9; a single ripple while there are none.
-    function drawRipples(count) {
-      const water = document.querySelector('.water');
-      for (let n = 0; n < Math.min(Math.max(count, 1), 9); n++) {
-        // Golden-ratio steps keep the drops spread out and in fixed places.
-        const x = 60 + 632 * ((0.3 + n * 0.618) % 1);
-        const y = 38 + 78 * ((0.55 + n * 0.382) % 1);
-        for (let ring = 0; ring < 4; ring++) {
-          const e = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-          e.setAttribute('cx', x);
-          e.setAttribute('cy', y);
-          e.setAttribute('rx', 92);
-          e.setAttribute('ry', 23);
-          e.style.setProperty('--rest', 0.25 + ring * 0.25);
-          e.style.animationDelay = `${-ring * 2 - n * 1.3}s`;
-          water.append(e);
-        }
-      }
-    }
-
-    // ripple-effect.txt: "## YYYY-MM-DD" starts a note, blank lines split
-    // paragraphs, and web addresses or [text](address) become links. Lines
-    // above the first date are ignored.
-    fetch('ripple-effect.txt', { cache: 'no-cache' })
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(text => {
-        const notes = text.replace(/\r/g, '').split(/^## +(?=\d{4}-\d{1,2}-\d{1,2})/m).slice(1).map(block => {
-          const [written, y, m, d] = block.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-          const date = `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
-          const note = document.createElement('article');
-          note.className = 'note';
-          const time = document.createElement('time');
-          time.dateTime = date;
-          time.textContent = new Date(date + 'T00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-          note.append(time);
-          block.slice(written.length).trim().split(/\n\s*\n/).forEach(para => {
-            const p = document.createElement('p');
-            para.split(/(\[[^\]]+\]\([^\s)]+\)|https?:\/\/[^\s，。；、）)]+)/).forEach((part, i) => {
-              if (i % 2) {
-                const named = part.match(/^\[(.+)\]\((.+)\)$/);
-                const a = document.createElement('a');
-                a.href = named ? named[2] : part;
-                a.textContent = named ? named[1] : part.replace(/^https?:\/\//, '');
-                p.append(a);
-              } else p.append(part);
-            });
-            note.append(p);
-          });
-          return note;
-        });
-        if (notes.length) document.getElementById('notes').replaceChildren(...notes);
-        drawRipples(notes.length);
-      })
-      .catch(() => { document.querySelector('#notes .empty').textContent = 'Notes could not be loaded. Try refreshing.'; });
-  </script>
 </body>
 </html>
